@@ -213,7 +213,11 @@ function makeDeployments(spec: ProjectSpec, project: Project, baseSeed: number, 
     const rand = seededRandom(seed);
     const failed = spec.failAt === i;
     const isProd = i === 0 || (!failed && rand() > 0.62);
-    const branch = isProd ? project.productionBranch : BRANCHES[Math.floor(rand() * BRANCHES.length)];
+    // Preview deployments never come from the production branch.
+    const previewBranches = BRANCHES.filter((b) => b !== project.productionBranch);
+    const branch = isProd
+      ? project.productionBranch
+      : previewBranches[Math.floor(rand() * previewBranches.length)];
     const author = AUTHORS[Math.floor(rand() * AUTHORS.length)];
     const region = REGIONS[Math.floor(rand() * REGIONS.length)];
     const sha = commitSha(seed);
@@ -523,11 +527,15 @@ export function generateRuntimeLogs(projectId: string, count: number, now: numbe
 
   for (let i = 0; i < count; i++) {
     const roll = rand();
-    const isError = roll > 0.93;
-    const isWarn = !isError && roll > 0.84;
-    const status = isError ? (rand() > 0.5 ? 500 : 502) : isWarn ? 404 : rand() > 0.9 ? 304 : 200;
-    const method = (["GET", "GET", "GET", "POST", "PUT", "DELETE"] as const)[Math.floor(rand() * 6)];
     const path = PATHS[Math.floor(rand() * PATHS.length)];
+    // Static assets are always cached GETs — never a failing mutation.
+    const isStatic = path.startsWith("/_next");
+    const isError = !isStatic && roll > 0.93;
+    const isWarn = !isStatic && !isError && roll > 0.84;
+    const status = isError ? (rand() > 0.5 ? 500 : 502) : isWarn ? 404 : rand() > 0.9 ? 304 : 200;
+    const method = isStatic
+      ? ("GET" as const)
+      : (["GET", "GET", "GET", "POST", "PUT", "DELETE"] as const)[Math.floor(rand() * 6)];
 
     out.push({
       id: `rlog_${i}_${projectId.slice(-6)}`,

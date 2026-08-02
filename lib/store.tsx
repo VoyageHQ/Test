@@ -302,19 +302,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const shortId = randomId(9).toLowerCase();
       const sha = commitSha();
       const primary = project.domains.find((d) => d.isPrimary);
+      const branchAlias = `${project.name}-git-${branch.replace(/\//g, "-")}.vercel.app`;
+
+      // A new project's primary domain is its own *.vercel.app, so dedupe.
+      const aliases =
+        target === "production"
+          ? Array.from(
+              new Set([
+                `${project.name}.vercel.app`,
+                branchAlias,
+                ...(primary ? [primary.name] : []),
+              ])
+            )
+          : [branchAlias];
 
       return {
         id: `dpl_${randomId(24)}`,
         projectId: project.id,
         url: `${project.name}-${shortId}-${project.teamId.slice(0, 6)}.vercel.app`,
-        aliases:
-          target === "production"
-            ? [
-                `${project.name}.vercel.app`,
-                `${project.name}-git-${branch.replace(/\//g, "-")}.vercel.app`,
-                ...(primary ? [primary.name] : []),
-              ]
-            : [`${project.name}-git-${branch.replace(/\//g, "-")}.vercel.app`],
+        aliases,
         state: "QUEUED",
         target,
         current: false,

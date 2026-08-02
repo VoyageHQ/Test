@@ -305,8 +305,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
   function Select({ label, className, id, children, selectSize = "medium", ...props }, ref) {
     const auto = useId();
     const selectId = id ?? auto;
+    // `className` sizes the wrapper so a Select can sit inline in a flex
+    // toolbar; the control itself always fills it. It replaces the default
+    // full width rather than merging, so `w-auto` actually wins.
     return (
-      <div className="w-full">
+      <div className={className ?? "w-full"}>
         {label && (
           <label htmlFor={selectId} className="mb-2 block text-sm font-medium text-gray-1000">
             {label}
@@ -319,8 +322,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
             className={cn(
               "w-full appearance-none rounded-md border border-gray-400 bg-background-100 pl-3 pr-9 text-sm text-gray-1000",
               "outline-none transition-colors focus:border-gray-1000 cursor-pointer",
-              selectSize === "small" ? "h-8" : "h-10",
-              className
+              "disabled:cursor-not-allowed disabled:text-gray-700",
+              selectSize === "small" ? "h-8" : "h-10"
             )}
             {...props}
           >
