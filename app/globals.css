@@ -1,0 +1,476 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Geist Design System — color scales
+   Mirrors Vercel's Geist tokens. Light values on :root, dark on .dark.
+   ========================================================================== */
+
+:root {
+  --ds-background-100: #ffffff;
+  --ds-background-200: #fafafa;
+
+  --ds-gray-100: hsl(0, 0%, 95%);
+  --ds-gray-200: hsl(0, 0%, 92%);
+  --ds-gray-300: hsl(0, 0%, 90%);
+  --ds-gray-400: hsl(0, 0%, 92%);
+  --ds-gray-500: hsl(0, 0%, 79%);
+  --ds-gray-600: hsl(0, 0%, 66%);
+  --ds-gray-700: hsl(0, 0%, 56%);
+  --ds-gray-800: hsl(0, 0%, 49%);
+  --ds-gray-900: hsl(0, 0%, 40%);
+  --ds-gray-1000: hsl(0, 0%, 9%);
+
+  --ds-blue-100: hsl(212, 100%, 97%);
+  --ds-blue-200: hsl(210, 100%, 96%);
+  --ds-blue-300: hsl(210, 100%, 94%);
+  --ds-blue-400: hsl(209, 100%, 90%);
+  --ds-blue-500: hsl(209, 100%, 80%);
+  --ds-blue-600: hsl(208, 100%, 66%);
+  --ds-blue-700: hsl(212, 100%, 48%);
+  --ds-blue-800: hsl(212, 100%, 41%);
+  --ds-blue-900: hsl(211, 100%, 42%);
+  --ds-blue-1000: hsl(211, 100%, 15%);
+
+  --ds-red-100: hsl(0, 100%, 97%);
+  --ds-red-200: hsl(0, 100%, 96%);
+  --ds-red-300: hsl(0, 100%, 95%);
+  --ds-red-400: hsl(0, 90%, 92%);
+  --ds-red-500: hsl(0, 82%, 85%);
+  --ds-red-600: hsl(359, 90%, 71%);
+  --ds-red-700: hsl(358, 75%, 59%);
+  --ds-red-800: hsl(358, 70%, 52%);
+  --ds-red-900: hsl(358, 66%, 48%);
+  --ds-red-1000: hsl(355, 49%, 15%);
+
+  --ds-amber-100: hsl(39, 100%, 95%);
+  --ds-amber-200: hsl(44, 100%, 92%);
+  --ds-amber-300: hsl(43, 96%, 90%);
+  --ds-amber-400: hsl(42, 100%, 78%);
+  --ds-amber-500: hsl(38, 100%, 71%);
+  --ds-amber-600: hsl(36, 90%, 62%);
+  --ds-amber-700: hsl(39, 100%, 57%);
+  --ds-amber-800: hsl(35, 100%, 52%);
+  --ds-amber-900: hsl(30, 100%, 32%);
+  --ds-amber-1000: hsl(20, 79%, 17%);
+
+  --ds-green-100: hsl(120, 60%, 96%);
+  --ds-green-200: hsl(120, 60%, 95%);
+  --ds-green-300: hsl(120, 60%, 91%);
+  --ds-green-400: hsl(122, 60%, 86%);
+  --ds-green-500: hsl(124, 60%, 75%);
+  --ds-green-600: hsl(125, 60%, 64%);
+  --ds-green-700: hsl(131, 41%, 46%);
+  --ds-green-800: hsl(132, 43%, 39%);
+  --ds-green-900: hsl(133, 50%, 32%);
+  --ds-green-1000: hsl(128, 29%, 15%);
+
+  --ds-teal-700: hsl(173, 80%, 36%);
+  --ds-teal-800: hsl(173, 83%, 30%);
+  --ds-teal-900: hsl(174, 91%, 25%);
+
+  --ds-purple-100: hsl(276, 100%, 97%);
+  --ds-purple-200: hsl(277, 87%, 97%);
+  --ds-purple-300: hsl(274, 78%, 95%);
+  --ds-purple-400: hsl(276, 71%, 92%);
+  --ds-purple-500: hsl(274, 70%, 82%);
+  --ds-purple-600: hsl(273, 72%, 73%);
+  --ds-purple-700: hsl(272, 51%, 54%);
+  --ds-purple-800: hsl(272, 47%, 45%);
+  --ds-purple-900: hsl(274, 71%, 43%);
+  --ds-purple-1000: hsl(276, 100%, 15%);
+
+  --ds-pink-100: hsl(330, 100%, 96%);
+  --ds-pink-200: hsl(340, 90%, 96%);
+  --ds-pink-300: hsl(340, 82%, 94%);
+  --ds-pink-400: hsl(341, 76%, 91%);
+  --ds-pink-500: hsl(340, 75%, 84%);
+  --ds-pink-600: hsl(341, 75%, 73%);
+  --ds-pink-700: hsl(336, 80%, 58%);
+  --ds-pink-800: hsl(336, 74%, 51%);
+  --ds-pink-900: hsl(336, 65%, 45%);
+  --ds-pink-1000: hsl(333, 74%, 15%);
+
+  /* Semantic */
+  --ds-focus-ring: 0 0 0 2px var(--ds-background-100), 0 0 0 4px var(--ds-blue-700);
+  --ds-shadow-border: inset 0 0 0 1px var(--ds-gray-400);
+  --ds-shadow-small: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --ds-shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --ds-shadow-large: 0 12px 24px rgba(0, 0, 0, 0.09), 0 2px 4px rgba(0, 0, 0, 0.06);
+  --ds-shadow-menu: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+  --nav-height: 64px;
+  color-scheme: light;
+}
+
+.dark {
+  --ds-background-100: #0a0a0a;
+  --ds-background-200: #000000;
+
+  --ds-gray-100: hsl(0, 0%, 10%);
+  --ds-gray-200: hsl(0, 0%, 12%);
+  --ds-gray-300: hsl(0, 0%, 16%);
+  --ds-gray-400: hsl(0, 0%, 18%);
+  --ds-gray-500: hsl(0, 0%, 27%);
+  --ds-gray-600: hsl(0, 0%, 53%);
+  --ds-gray-700: hsl(0, 0%, 56%);
+  --ds-gray-800: hsl(0, 0%, 49%);
+  --ds-gray-900: hsl(0, 0%, 63%);
+  --ds-gray-1000: hsl(0, 0%, 93%);
+
+  --ds-blue-100: hsl(216, 50%, 12%);
+  --ds-blue-200: hsl(214, 59%, 15%);
+  --ds-blue-300: hsl(213, 71%, 20%);
+  --ds-blue-400: hsl(212, 78%, 23%);
+  --ds-blue-500: hsl(211, 86%, 27%);
+  --ds-blue-600: hsl(206, 100%, 50%);
+  --ds-blue-700: hsl(212, 100%, 48%);
+  --ds-blue-800: hsl(212, 100%, 41%);
+  --ds-blue-900: hsl(210, 100%, 66%);
+  --ds-blue-1000: hsl(206, 100%, 96%);
+
+  --ds-red-100: hsl(357, 37%, 12%);
+  --ds-red-200: hsl(357, 46%, 16%);
+  --ds-red-300: hsl(356, 54%, 22%);
+  --ds-red-400: hsl(357, 55%, 26%);
+  --ds-red-500: hsl(357, 60%, 32%);
+  --ds-red-600: hsl(358, 75%, 59%);
+  --ds-red-700: hsl(358, 75%, 59%);
+  --ds-red-800: hsl(358, 69%, 52%);
+  --ds-red-900: hsl(358, 100%, 69%);
+  --ds-red-1000: hsl(353, 90%, 96%);
+
+  --ds-amber-100: hsl(35, 100%, 8%);
+  --ds-amber-200: hsl(32, 100%, 10%);
+  --ds-amber-300: hsl(33, 100%, 15%);
+  --ds-amber-400: hsl(35, 100%, 17%);
+  --ds-amber-500: hsl(35, 91%, 22%);
+  --ds-amber-600: hsl(39, 85%, 49%);
+  --ds-amber-700: hsl(39, 100%, 57%);
+  --ds-amber-800: hsl(35, 100%, 52%);
+  --ds-amber-900: hsl(39, 90%, 51%);
+  --ds-amber-1000: hsl(40, 94%, 93%);
+
+  --ds-green-100: hsl(136, 50%, 9%);
+  --ds-green-200: hsl(137, 50%, 12%);
+  --ds-green-300: hsl(136, 50%, 14%);
+  --ds-green-400: hsl(135, 70%, 16%);
+  --ds-green-500: hsl(135, 70%, 23%);
+  --ds-green-600: hsl(135, 70%, 34%);
+  --ds-green-700: hsl(131, 41%, 46%);
+  --ds-green-800: hsl(132, 43%, 39%);
+  --ds-green-900: hsl(131, 43%, 57%);
+  --ds-green-1000: hsl(136, 73%, 94%);
+
+  --ds-teal-700: hsl(173, 80%, 36%);
+  --ds-teal-800: hsl(173, 83%, 30%);
+  --ds-teal-900: hsl(174, 90%, 41%);
+
+  --ds-purple-100: hsl(283, 30%, 12%);
+  --ds-purple-200: hsl(281, 38%, 16%);
+  --ds-purple-300: hsl(279, 44%, 23%);
+  --ds-purple-400: hsl(277, 46%, 28%);
+  --ds-purple-500: hsl(274, 49%, 35%);
+  --ds-purple-600: hsl(272, 51%, 54%);
+  --ds-purple-700: hsl(272, 51%, 54%);
+  --ds-purple-800: hsl(272, 47%, 45%);
+  --ds-purple-900: hsl(275, 80%, 71%);
+  --ds-purple-1000: hsl(281, 73%, 96%);
+
+  --ds-pink-100: hsl(335, 32%, 12%);
+  --ds-pink-200: hsl(335, 43%, 16%);
+  --ds-pink-300: hsl(335, 47%, 21%);
+  --ds-pink-400: hsl(335, 51%, 22%);
+  --ds-pink-500: hsl(335, 57%, 27%);
+  --ds-pink-600: hsl(336, 75%, 40%);
+  --ds-pink-700: hsl(336, 80%, 58%);
+  --ds-pink-800: hsl(336, 74%, 51%);
+  --ds-pink-900: hsl(341, 90%, 67%);
+  --ds-pink-1000: hsl(333, 90%, 96%);
+
+  --ds-shadow-border: inset 0 0 0 1px var(--ds-gray-400);
+  --ds-shadow-small: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --ds-shadow-medium: 0 4px 8px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --ds-shadow-large: 0 12px 24px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --ds-shadow-menu: 0 8px 30px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Tailwind theme bridge
+   ========================================================================== */
+
+@theme inline {
+  --color-background-100: var(--ds-background-100);
+  --color-background-200: var(--ds-background-200);
+
+  --color-gray-100: var(--ds-gray-100);
+  --color-gray-200: var(--ds-gray-200);
+  --color-gray-300: var(--ds-gray-300);
+  --color-gray-400: var(--ds-gray-400);
+  --color-gray-500: var(--ds-gray-500);
+  --color-gray-600: var(--ds-gray-600);
+  --color-gray-700: var(--ds-gray-700);
+  --color-gray-800: var(--ds-gray-800);
+  --color-gray-900: var(--ds-gray-900);
+  --color-gray-1000: var(--ds-gray-1000);
+
+  --color-blue-100: var(--ds-blue-100);
+  --color-blue-200: var(--ds-blue-200);
+  --color-blue-300: var(--ds-blue-300);
+  --color-blue-400: var(--ds-blue-400);
+  --color-blue-500: var(--ds-blue-500);
+  --color-blue-600: var(--ds-blue-600);
+  --color-blue-700: var(--ds-blue-700);
+  --color-blue-800: var(--ds-blue-800);
+  --color-blue-900: var(--ds-blue-900);
+  --color-blue-1000: var(--ds-blue-1000);
+
+  --color-red-100: var(--ds-red-100);
+  --color-red-200: var(--ds-red-200);
+  --color-red-300: var(--ds-red-300);
+  --color-red-400: var(--ds-red-400);
+  --color-red-500: var(--ds-red-500);
+  --color-red-600: var(--ds-red-600);
+  --color-red-700: var(--ds-red-700);
+  --color-red-800: var(--ds-red-800);
+  --color-red-900: var(--ds-red-900);
+  --color-red-1000: var(--ds-red-1000);
+
+  --color-amber-100: var(--ds-amber-100);
+  --color-amber-200: var(--ds-amber-200);
+  --color-amber-300: var(--ds-amber-300);
+  --color-amber-400: var(--ds-amber-400);
+  --color-amber-500: var(--ds-amber-500);
+  --color-amber-600: var(--ds-amber-600);
+  --color-amber-700: var(--ds-amber-700);
+  --color-amber-800: var(--ds-amber-800);
+  --color-amber-900: var(--ds-amber-900);
+  --color-amber-1000: var(--ds-amber-1000);
+
+  --color-green-100: var(--ds-green-100);
+  --color-green-200: var(--ds-green-200);
+  --color-green-300: var(--ds-green-300);
+  --color-green-400: var(--ds-green-400);
+  --color-green-500: var(--ds-green-500);
+  --color-green-600: var(--ds-green-600);
+  --color-green-700: var(--ds-green-700);
+  --color-green-800: var(--ds-green-800);
+  --color-green-900: var(--ds-green-900);
+  --color-green-1000: var(--ds-green-1000);
+
+  --color-teal-700: var(--ds-teal-700);
+  --color-teal-800: var(--ds-teal-800);
+  --color-teal-900: var(--ds-teal-900);
+
+  --color-purple-100: var(--ds-purple-100);
+  --color-purple-200: var(--ds-purple-200);
+  --color-purple-300: var(--ds-purple-300);
+  --color-purple-400: var(--ds-purple-400);
+  --color-purple-500: var(--ds-purple-500);
+  --color-purple-600: var(--ds-purple-600);
+  --color-purple-700: var(--ds-purple-700);
+  --color-purple-800: var(--ds-purple-800);
+  --color-purple-900: var(--ds-purple-900);
+  --color-purple-1000: var(--ds-purple-1000);
+
+  --color-pink-100: var(--ds-pink-100);
+  --color-pink-200: var(--ds-pink-200);
+  --color-pink-300: var(--ds-pink-300);
+  --color-pink-400: var(--ds-pink-400);
+  --color-pink-500: var(--ds-pink-500);
+  --color-pink-600: var(--ds-pink-600);
+  --color-pink-700: var(--ds-pink-700);
+  --color-pink-800: var(--ds-pink-800);
+  --color-pink-900: var(--ds-pink-900);
+  --color-pink-1000: var(--ds-pink-1000);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --shadow-border: var(--ds-shadow-border);
+  --shadow-small: var(--ds-shadow-small);
+  --shadow-medium: var(--ds-shadow-medium);
+  --shadow-large: var(--ds-shadow-large);
+  --shadow-menu: var(--ds-shadow-menu);
+
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-fade-in: fade-in 0.2s ease-out;
+  --animate-slide-up: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-scale-in: scale-in 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-spin-slow: spin 1s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+  border-color: var(--ds-gray-400);
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ds-background-100);
+  color: var(--ds-gray-1000);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  font-variation-settings: "opsz" 32;
+}
+
+::selection {
+  background: var(--ds-blue-400);
+  color: var(--ds-gray-1000);
+}
+
+/* Geist display type — aggressive negative tracking */
+.text-display-1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+.text-display-2 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.text-display-3 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+.text-heading-1 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.028em;
+  font-weight: 600;
+}
+.text-heading-2 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ds-gray-400);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ds-gray-500);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+  border-radius: 6px;
+}
+
+/* Utilities */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ds-gray-200) 25%,
+    var(--ds-gray-300) 50%,
+    var(--ds-gray-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+.grid-bg {
+  background-image: linear-gradient(var(--ds-gray-200) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ds-gray-200) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--ds-gray-1000) 0%,
+    var(--ds-gray-1000) 40%,
+    var(--ds-gray-700) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ship-gradient {
+  background: linear-gradient(90deg, #ff5b4f 0%, #de1d8d 50%, #0a72ef 100%);
+}
